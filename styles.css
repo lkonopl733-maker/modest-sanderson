@@ -1,0 +1,189 @@
+:root {
+  --primary-color: #3498db;
+  --accent-color: #e74c3c;
+  --card-bg: #ffffff;
+  --text-color: #2c3e50;
+  --border-radius: 16px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+  padding: 40px 20px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pricing {
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.title {
+  text-align: center;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 50px;
+  text-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Mobile First, ( стилі для телефонів)*/
+.pricing-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.pricing-card {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 35px 25px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Рекомендований тариф */
+.pricing-card.recommended {
+  border: 3px solid var(--accent-color);
+  transform: scale(1.03);
+}
+
+.pricing-card.recommended::before {
+  content: "Рекомендований";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--accent-color);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 6px 28px;
+  border-radius: 30px;
+  box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
+  z-index: 2;
+}
+
+.pricing-card h2 {
+  font-size: 1.6rem;
+  color: var(--text-color);
+  margin-bottom: 10px;
+}
+
+.price {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--text-color);
+  margin: 15px 0;
+}
+
+.price span {
+  font-size: 1rem;
+  font-weight: 400;
+  color: #7f8c8d;
+}
+
+.features {
+  list-style: none;
+  margin: 30px 0;
+  text-align: left;
+}
+
+.features li {
+  padding: 12px 0;
+  border-bottom: 1px solid #ecf0f1;
+  font-size: 1.1rem;
+  color: var(--text-color);
+}
+
+.features li:last-child {
+  border-bottom: none;
+}
+
+.cta-button {
+  display: inline-block;
+  width: 100%;
+  max-width: 240px;
+  padding: 16px 30px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+/* Кольори кнопок */
+.pricing-card:not(.recommended) .cta-button {
+  background: var(--primary-color);
+  color: #fff;
+}
+
+.pricing-card.recommended .cta-button {
+  background: var(--accent-color);
+  color: #fff;
+}
+
+.pricing-card:hover {
+  transform: scale(1.08);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+}
+
+/*брейкпоінти для планшета і компа */
+@media (min-width: 768px) {
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+  .pricing-card:last-child {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pricing-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    align-items: center;
+  }
+  .pricing-card:last-child {
+    grid-column: auto;
+  }
+  .title {
+    font-size: 3.2rem;
+  }
+}
+
+/* пульсація */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.cta-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
